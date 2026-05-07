@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Sparepart;
+use App\Observers\SparepartObserver;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -23,6 +25,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        Sparepart::observe(SparepartObserver::class);
     }
 }

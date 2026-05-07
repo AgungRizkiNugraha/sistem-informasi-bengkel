@@ -11,6 +11,7 @@ class SesiController extends Controller
     {
         return view('login');
     }
+
     function login(Request $request)
     {
         $request->validate(
@@ -30,22 +31,38 @@ class SesiController extends Controller
         ];
 
         if (Auth::attempt($infologin)) {
-            if (Auth::user()->role == 'operator') {
-                return redirect('admin/operator');
-            } elseif (Auth::user()->role == 'keuangan') {
-                return redirect('admin/keuangan');
-            } elseif (Auth::user()->role == 'marketing') {
-                return redirect('admin/marketing');
+            $user = Auth::user();
+
+            // Mapping role ke label custom
+            $roleLabels = [
+                'pemilik' => 'Pemilik',
+                'staf_administrasi' => 'Staf Administrasi',
+                'bagian_gudang' => 'Bagian Gudang',
+                'kasir' => 'Kasir',
+            ];
+
+            // Simpan role_custom ke dalam session
+            session(['role_custom' => $roleLabels[$user->role] ?? ucfirst($user->role ?? 'Tidak Diketahui')]);
+
+            // Redirect berdasarkan role
+            if ($user->role == 'pemilik') {
+                return redirect('pemilik/dashboard');
+            } elseif ($user->role == 'staf_administrasi') {
+                return redirect('dashboard');
+            } elseif ($user->role == 'bagian_gudang') {
+                return redirect('sparepartt');
+            } elseif ($user->role == 'kasir') {
+                return redirect('penjualans/index');
             }
-            exit();
         } else {
-            return redirect('')->withErrors('Username dan Password yang dimasukkan tidak sesuai')->withInput();
+            return redirect('')->withErrors('Email dan Password yang dimasukkan tidak sesuai')->withInput();
         }
     }
 
     function logout()
     {
         Auth::logout();
-        return redirect('');
+        session()->forget('role_custom'); // Hapus session saat logout
+        return redirect('/');
     }
 }

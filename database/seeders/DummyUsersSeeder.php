@@ -17,22 +17,25 @@ class DummyUsersSeeder extends Seeder
     {
         $userData = [
             [
-                'name' => 'Mas Operator',
-                'email' => 'operator@gmail.com',
-                'role' => 'operator',
-                'password' => bcrypt('123456')
+                'name' => 'Deri Kuncoro',
+                'email' => 'pemilik@gmail.com',
+                'role' => 'pemilik',
+                'password' => bcrypt('123456'),
+                'email_verified_at' => now(),
             ],
             [
-                'name' => 'Mas Keuangan',
-                'email' => 'keuangan@gmail.com',
-                'role' => 'keuangan',
-                'password' => bcrypt('123456')
+                'name' => 'Ipah',
+                'email' => 'administrasi@gmail.com',
+                'role' => 'staf_administrasi',
+                'password' => bcrypt('123456'),
+                'email_verified_at' => now(),
             ],
             [
-                'name' => 'Mas Marketing',
-                'email' => 'marketing@gmail.com',
-                'role' => 'marketing',
-                'password' => bcrypt('123456')
+                'name' => 'Muhammad fahmi',
+                'email' => 'gudang@gmail.com',
+                'role' => 'bagian_gudang',
+                'password' => bcrypt('123456'),
+                'email_verified_at' => now(),
             ]
         ];
 

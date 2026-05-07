@@ -9,18 +9,23 @@ class AdminController extends Controller
 {
     function index()
     {
-        return view('admin');
+        return view('login');
     }
-    function operator()
+    function pemilik()
     {
-        return view('admin');
+        return view('Pemlik.dashboard');
     }
-    function keuangan()
+    function staf_administrasi()
     {
-        return view('admin');
+        return view('staf_administrasi.dashboard');
+
     }
-    function marketing()
+    function bagian_gudang()
     {
-        return view('admin');
+        return view('bagian_gudang.sparepart.index');
+    }
+    function kasir()
+    {
+        return view('kasir.penjualans.index');
     }
 }

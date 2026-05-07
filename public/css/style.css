@@ -1,0 +1,14 @@
+
+        table.table-bordered th,
+        table.table-bordered td {
+            border-width: 2px !important;
+        }
+
+        .logo {
+            width: 60px; /* Sesuaikan ukuran */
+            height: 60px;
+            object-fit: cover; /* Agar tidak gepeng */
+            border-radius: 50%; /* Membuat gambar bulat */
+            border: 2px solid white; /* Opsional: Tambahkan border putih */
+        }
+

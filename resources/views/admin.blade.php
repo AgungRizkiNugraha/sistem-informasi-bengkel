@@ -13,17 +13,17 @@
   <div class="bg-white container-sm col-6 border my-3 rounded px-5 py-3 pb-5">
     <h1>Halo!!</h1>
     <div>Selamat datang di halaman admin</div>
-    <div><a href="/logout" class="btn btn-sm btn-secondary">Logout >></a></div>
+    <div><a href="{{ route('logout') }}" method="POST" class="btn btn-sm btn-secondary">Logout >></a></div>
     <div class="card mt-3">
       <ul class="list-group list-group-flush">
-        @if (Auth::user()->role == 'operator')
-        <li class="list-group-item">Menu Operator</li>
+        @if (Auth::user()->role == 'pemilik')
+        <li class="list-group-item">Menu Pemilik</li>
         @endif
-        @if (Auth::user()->role == 'keuangan')
-        <li class="list-group-item">Menu Keuangan</li>
+        @if (Auth::user()->role == 'staf_administrasi')
+        <li class="list-group-item">Menu Staff administrasi</li>
         @endif
-        @if (Auth::user()->role == 'marketing')
-        <li class="list-group-item">Menu Marketing</li>
+        @if (Auth::user()->role == 'bagian_gudang')
+        <li class="list-group-item">Menu Bagian gudang</li>
         @endif
       </ul>
     </div>

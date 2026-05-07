@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', ['operator', 'keuangan', 'marketing'])->default('operator');
+            $table->enum('role', ['pemilik', 'staf_administrasi', 'bagian_gudang','kasir'])->default('kasir');
             $table->rememberToken();
             $table->timestamps();
         });
